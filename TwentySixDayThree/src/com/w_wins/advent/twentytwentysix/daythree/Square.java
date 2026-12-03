@@ -11,7 +11,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 
-public record Square(Coordinate top, Coordinate nextCounterClockwise) {
+public record Square(Coordinate top, Coordinate nextclockwise) {
 
     public static Set<Square> alignedSquaresIn(final Set<Coordinate> coordinates) {
         final SortedMap<Integer, List<Coordinate>> byX = new TreeMap<>(coordinates.stream().collect(Collectors.groupingBy(Coordinate::x)));
@@ -27,8 +27,8 @@ public record Square(Coordinate top, Coordinate nextCounterClockwise) {
         return sorted.stream().flatMap(tree -> sorted.headSet(tree).stream().filter(otherThree -> otherThree.x() < tree.x()).map(otherTree -> new Square(otherTree, tree)))
                 .filter(squareCandidate ->
                         (
-                                coordinates.contains(squareCandidate.top().plus(squareCandidate.nextCounterClockwise().minus(squareCandidate.top()).counterclockwise()))
-                                        && coordinates.contains(squareCandidate.nextCounterClockwise().plus(squareCandidate.nextCounterClockwise().minus(squareCandidate.top()).counterclockwise()))
+                                coordinates.contains(squareCandidate.top().plus(squareCandidate.nextclockwise().minus(squareCandidate.top()).clockwise()))
+                                        && coordinates.contains(squareCandidate.nextclockwise().plus(squareCandidate.nextclockwise().minus(squareCandidate.top()).clockwise()))
                         )
                 ).collect(Collectors.toSet());
     }
