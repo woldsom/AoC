@@ -17,7 +17,7 @@ public record Square(Coordinate top, Coordinate nextclockwise) {
         final SortedMap<Integer, List<Coordinate>> byX = new TreeMap<>(coordinates.stream().collect(Collectors.groupingBy(Coordinate::x)));
         return byX.entrySet().stream().flatMap(leftEntry -> byX.tailMap(leftEntry.getKey() + 1).entrySet().stream().flatMap(rightEntry -> {
             final Set<Integer> sharedY = CollectionUtil.intersection(leftEntry.getValue().stream().map(Coordinate::y).collect(Collectors.toSet()), rightEntry.getValue().stream().map(Coordinate::y).collect(Collectors.toSet()));
-            return sharedY.stream().filter(topY -> sharedY.contains(topY + rightEntry.getKey() - leftEntry.getKey())).map(topY -> new Square(new Coordinate(rightEntry.getKey(), topY), new Coordinate(leftEntry.getKey(), topY)));
+            return sharedY.stream().filter(topY -> sharedY.contains(topY + rightEntry.getKey() - leftEntry.getKey())).map(topY -> new Square(new Coordinate(leftEntry.getKey(), topY), new Coordinate(rightEntry.getKey(), topY)));
         })).collect(Collectors.toSet());
     }
 
