@@ -24,12 +24,14 @@ public record Square(Coordinate top, Coordinate nextclockwise) {
     public static Set<Square> rotatedSquaresIn(final Set<Coordinate> coordinates) {
         final SortedSet<Coordinate> sorted = new TreeSet<>(Coordinate.Y_FIRST_COMPARATOR);
         sorted.addAll(coordinates);
-        return sorted.stream().flatMap(tree -> sorted.headSet(tree).stream().filter(otherThree -> otherThree.x() < tree.x()).map(otherTree -> new Square(otherTree, tree)))
-                .filter(squareCandidate ->
-                        (
-                                coordinates.contains(squareCandidate.top().plus(squareCandidate.nextclockwise().minus(squareCandidate.top()).clockwise()))
-                                        && coordinates.contains(squareCandidate.nextclockwise().plus(squareCandidate.nextclockwise().minus(squareCandidate.top()).clockwise()))
-                        )
-                ).collect(Collectors.toSet());
+        return sorted.stream().flatMap(tree -> sorted.headSet(tree).stream().filter(otherThree -> otherThree.x() < tree.x()).map(otherTree -> new Square(otherTree, tree))).filter(squareCandidate -> (coordinates.contains(squareCandidate.third()) && coordinates.contains(squareCandidate.fourth()))).collect(Collectors.toSet());
+    }
+
+    public Coordinate third() {
+        return nextclockwise().minus(top()).clockwise().plus(nextclockwise());
+    }
+
+    public Coordinate fourth() {
+        return nextclockwise().minus(top()).clockwise().plus(top());
     }
 }
