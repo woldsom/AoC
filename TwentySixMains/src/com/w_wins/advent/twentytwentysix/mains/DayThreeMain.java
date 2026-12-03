@@ -13,6 +13,6 @@ public class DayThreeMain {
     static void main() {
         final Set<Coordinate> coordinates = new Utf8ResourceLines(Square.class, "/input.txt").evaluate(new SimpleGridParser(GridConfig.CHAR_GRID).andThen(input -> Coordinate.coordinatesOf(input).filter(coordinate -> "#".equals(input.get(coordinate.x(), coordinate.y()))).collect(Collectors.toSet())));
         IO.println(Square.alignedSquaresIn(coordinates).size());
-        IO.println(Square.rotatedSquaresIn(coordinates));
+        IO.println(Square.rotatedSquaresIn(coordinates).size());
     }
 }
