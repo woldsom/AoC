@@ -1,9 +1,9 @@
 package com.w_wins.common;
 
-import java.util.Collections;
 import java.util.Map;
-import java.util.function.BiConsumer;
+import java.util.Set;
 import java.util.function.BinaryOperator;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class Maps {
@@ -22,5 +22,9 @@ public final class Maps {
 
     public static <K> Integer incrementValue(K k, Integer v) {
         return v == null ? 1 : v + 1;
+    }
+
+    public static <K, V> Map<V, Set<K>> valueToKeys(final Map<K, V> map) {
+        return map.entrySet().stream().collect(Collectors.groupingBy(Map.Entry::getValue, Collectors.mapping(Map.Entry::getKey, Collectors.toSet())));
     }
 }

@@ -10,6 +10,7 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public record Square(Coordinate top, Coordinate nextClockwise) {
 
@@ -33,5 +34,9 @@ public record Square(Coordinate top, Coordinate nextClockwise) {
 
     public Coordinate fourth() {
         return nextClockwise().minus(top()).clockwise().plus(top());
+    }
+
+    public Stream<Coordinate> trees() {
+        return Stream.of(top(),nextClockwise(),third(),fourth());
     }
 }
