@@ -2,6 +2,7 @@ package com.w_wins.advent.twentytwentysix.mains;
 
 import com.w_wins.advent.twentytwentysix.daythree.Square;
 import com.w_wins.adventcommon.Coordinate;
+import com.w_wins.common.CollectorUtil;
 import com.w_wins.common.Functions;
 import com.w_wins.common.Maps;
 import com.w_wins.fixedwidth.GridConfig;
