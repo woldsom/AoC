@@ -12,7 +12,7 @@ import java.util.stream.IntStream;
 
 public class Printer {
     public static int fromSpec(final String spec) {
-        return IntStream.rangeClosed(1, spec.length()).filter(length -> Streams.asMap(Strings.characters(spec)).map(Functions.<Integer, Integer, Character>onKey(x -> x % length)).collect(CollectorUtil.toMap(Collectors.toSet())).entrySet().stream().allMatch(e -> Printer.ok(e.getValue()))).findFirst().orElse(1);
+        return IntStream.rangeClosed(1, spec.length()).filter(length -> Streams.asMap(Strings.characters(spec)).map(Functions.onKey(x -> x % length)).collect(CollectorUtil.toMap(Collectors.toSet())).entrySet().stream().allMatch(e -> Printer.ok(e.getValue()))).findFirst().orElse(1);
     }
 
     private static boolean ok(final Set<Character> asOne) {
