@@ -9,6 +9,5 @@ import java.util.stream.Collectors;
 public class DayFourMain {
     static void main() {
         IO.println(new Utf8ResourceLines(Printer.class, "/input.txt").evaluate(new AdventTwoPartEvaluator(lines -> lines.mapToInt(Printer::fromSpec).sum(), lines -> Printer.fromSpec(lines.collect(Collectors.joining())))));
-        // 7479 wrong
     }
 }
