@@ -12,14 +12,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class IntUnaryOperatorParserTest {
 
     @Test
-    void parse() {
+    void parser() {
         final Function<String, Optional<IntUnaryOperator>> underTest = IntUnaryOperatorParser.parse("fish", _ -> 5);
         assertEquals(Optional.empty(), underTest.apply("5"));
         assertEquals(Optional.of(5), underTest.apply("fish").map(p -> p.applyAsInt(13)));
     }
 
     @Test
-    void parse() {
+    void parser() {
         final Function<String, Optional<IntUnaryOperator>> underTest = IntUnaryOperatorParser.parse(">%<", y -> x -> x * y);
         assertEquals(Optional.empty(), underTest.apply("fish"));
         assertEquals(Optional.empty(), underTest.apply(">5*5<"));
@@ -27,8 +27,8 @@ class IntUnaryOperatorParserTest {
     }
 
     @Test
-    void parse() {
-        final Function<String, Optional<IntUnaryOperator>> underTest = IntUnaryOperatorParser.parse("'%^%'", (int a, int b) -> (int _) -> Math.powExact(a, b));
+    void parser() {
+        final Function<String, Optional<IntUnaryOperator>> underTest = IntUnaryOperatorParser.parser("'%^%'", (int a, int b) -> (int _) -> Math.powExact(a, b));
         assertEquals(Optional.empty(), underTest.apply("2^2"));
         assertEquals(Optional.empty(), underTest.apply("'2^2^3'"));
         assertEquals(Optional.of(4), underTest.apply("'2^2'").map(x->x.applyAsInt(13)));

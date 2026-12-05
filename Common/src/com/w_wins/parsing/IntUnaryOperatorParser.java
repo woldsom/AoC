@@ -12,14 +12,14 @@ import java.util.function.IntUnaryOperator;
 import java.util.function.Supplier;
 
 public class IntUnaryOperatorParser {
-    public static Function<String, Optional<IntUnaryOperator>> parse(final String pattern, final IntUnaryOperator operator) {
+    public static Function<String, Optional<IntUnaryOperator>> parser(final String pattern, final IntUnaryOperator operator) {
         if (pattern.contains("%")) {
             throw new IllegalArgumentException("Pattern cannot have % when it's constant");
         }
         return text -> text.equals(pattern) ? Optional.of(operator) : Optional.empty();
     }
 
-    public static Function<String, Optional<IntUnaryOperator>> parse(final String pattern, final IntFunction<IntUnaryOperator> operator) {
+    public static Function<String, Optional<IntUnaryOperator>> parser(final String pattern, final IntFunction<IntUnaryOperator> operator) {
         final List<String> parts = Strings.split(pattern, "%").toList();
         if (parts.size() != 2) {
             throw new IllegalArgumentException("Pattern must have a single %");
@@ -31,7 +31,7 @@ public class IntUnaryOperatorParser {
         return text.startsWith(start) && text.endsWith(end) ? Optional.of(text.substring(start.length(), text.length() - end.length())) : Optional.empty();
     }
 
-    public static Function<String, Optional<IntUnaryOperator>> parse(final String pattern, final BiIntFunction<IntUnaryOperator> operator) {
+    public static Function<String, Optional<IntUnaryOperator>> parser(final String pattern, final BiIntFunction<IntUnaryOperator> operator) {
         final List<String> parts = Strings.split(pattern, "%").toList();
         if (parts.size() != 3) {
             throw new IllegalArgumentException("Pattern must have two % for the arguments");
@@ -45,7 +45,7 @@ public class IntUnaryOperatorParser {
         }).orElse(Optional.empty());
     }
 
-    public static Function<String, Optional<IntUnaryOperator>> parse(final String pattern, final BiFunction<String, String, IntUnaryOperator> operator) {
+    public static Function<String, Optional<IntUnaryOperator>> parser(final String pattern, final BiFunction<String, String, IntUnaryOperator> operator) {
         final List<String> parts = Strings.split(pattern, "%").toList();
         if (parts.size() != 3) {
             throw new IllegalArgumentException("Pattern must have two % for the arguments");

@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 public record Calculator(Set<IntUnaryOperator> operators) {
     public static Calculator fromLines(final Stream<String> lines) {
-        return new Calculator(lines.flatMap(line -> Strings.split(line, " ")).map(KeyType::operatorFromSpec).collect(Collectors.toSet()));
+        return new Calculator(lines.flatMap(line -> Strings.split(line, " ")).map(ButtonType::operatorFromSpec).collect(Collectors.toSet()));
     }
 
     private static int restrictDigits(final int number) {
