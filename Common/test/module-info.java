@@ -3,4 +3,5 @@ module com.w_wins.Common.Test {
     requires org.junit.jupiter;
     exports com.w_wins.pathfindingtest;
     opens com.w_wins.pathfindingtest to org.junit.platform.commons;
+    opens com.w_wins.parsingtest to org.junit.platform.commons;
 }

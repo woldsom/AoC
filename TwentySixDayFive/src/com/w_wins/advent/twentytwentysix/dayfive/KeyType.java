@@ -1,38 +1,33 @@
 package com.w_wins.advent.twentytwentysix.dayfive;
 
-import com.w_wins.common.CollectorUtil;
+import com.w_wins.common.IntFunctions;
 import com.w_wins.common.Streams;
-import com.w_wins.common.Strings;
+import com.w_wins.parsing.IntUnaryOperatorParser;
 
 import java.util.Arrays;
+import java.util.Optional;
 import java.util.function.Function;
-import java.util.function.LongUnaryOperator;
+import java.util.function.IntUnaryOperator;
 
 public enum KeyType {
-    BACKSPACE("bksp", _ -> x -> x / 10),
-    OCTALIZE("oct", _ -> x -> Long.parseLong(Long.toOctalString(x))),
-    REPLACE("->", spec -> Streams.pairStream(Strings.split(spec, "->"), (a, b) -> ((LongUnaryOperator) x -> Long.parseLong(Long.toString(x).replace(a.charAt(0), b.charAt(0))))).collect(CollectorUtil.singleton())),
-    DIVIDE("/", spec -> x -> Math.divideExact(x, Long.parseLong(spec.substring(1)))),
-    MULTIPLY("*", spec -> x -> Math.multiplyExact(x, Long.parseLong(spec.substring(1)))),
-    APPEND("", spec -> x -> Long.parseLong(x + spec));
+    BACKSPACE(IntUnaryOperatorParser.parse("[bksp]", (int existing) -> existing / 10)),
+    OCTALIZE(IntUnaryOperatorParser.parse("[oct]", (int existing) -> Integer.parseInt(Integer.toOctalString(existing)))),
+    REPLACE(IntUnaryOperatorParser.parse("[%->%]", (String from, String to) -> (int existing) -> Integer.parseInt(Integer.toString(existing).replace(from, to)))),
+    DIVIDE(IntUnaryOperatorParser.parse("[/%]", IntFunctions.reverseCurry(Math::divideExact))),
+    MULTIPLY(IntUnaryOperatorParser.parse("[*%]", IntFunctions.curry(Math::multiplyExact))),
+    APPEND(IntUnaryOperatorParser.parse("[%]", (int digit) -> (int existing) -> existing * 10 + digit));
 
-    private final String indicator;
-    private final Function<String, LongUnaryOperator> operate;
+    private final Function<String, Optional<IntUnaryOperator>> operate;
 
-    KeyType(final String indicator, final Function<String, LongUnaryOperator> operate) {
-        this.indicator = indicator;
+    KeyType(final Function<String, Optional<IntUnaryOperator>> operate) {
         this.operate = operate;
     }
 
-    public static KeyType parse(final String spec) {
-        return Arrays.stream(KeyType.values()).filter(candidate -> spec.contains(candidate.indicator)).findFirst().orElseThrow();
-    }
-
-    public static LongUnaryOperator operatorFromSpec(final String spec) {
-        return parse(spec).operate.apply(spec);
-    }
-
-    public LongUnaryOperator parseSpec(final String spec) {
-        return operate.apply(spec);
+    public static IntUnaryOperator operatorFromSpec(final String spec) {
+        try {
+            return Streams.present(Arrays.stream(KeyType.values()).map(type -> type.operate.apply(spec))).findFirst().orElseThrow(() -> new IllegalArgumentException("Error in " + spec));
+        } catch (final IllegalArgumentException iae) {
+            return MULTIPLY.operate.apply(spec).orElseThrow(() -> new IllegalStateException("Not found " + spec + " in " + MULTIPLY.operate));
+        }
     }
 }

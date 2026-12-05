@@ -255,4 +255,12 @@ public final class Functions {
     public static <K, V> Function<Map.Entry<K, V>, Map.Entry<V, K>> flipEntry() {
         return e -> Map.entry(e.getValue(), e.getKey());
     }
+
+    public static <T, U, R> Function<T, Function<U, R>> curry(final BiFunction<T, U, R> operator) {
+        return a -> b -> operator.apply(a, b);
+    }
+
+    public static <T, U, R> Function<U, Function<T, R>> reverseCurry(final BiFunction<T, U, R> operator) {
+        return a -> b -> operator.apply(b, a);
+    }
 }

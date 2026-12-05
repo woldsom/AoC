@@ -4,34 +4,34 @@ import com.w_wins.common.Strings;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.function.LongUnaryOperator;
+import java.util.function.IntUnaryOperator;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-public record Calculator(Set<LongUnaryOperator> operators) {
+public record Calculator(Set<IntUnaryOperator> operators) {
     public static Calculator fromLines(final Stream<String> lines) {
-        return new Calculator(lines.flatMap(line -> Strings.split(line, " ")).map(spec -> spec.substring(1, spec.length() - 1)).map(KeyType::operatorFromSpec).collect(Collectors.toSet()));
+        return new Calculator(lines.flatMap(line -> Strings.split(line, " ")).map(KeyType::operatorFromSpec).collect(Collectors.toSet()));
     }
 
-    private static long restrictDigits(long number) {
+    private static int restrictDigits(final int number) {
         return number > 9999 ? 0 : number;
     }
 
-    public Set<Long> reachableIn(int presses) {
-        final Set<Long> reachable = new HashSet<>();
-        reachable.add(0L);
-        IntStream.range(0, presses).forEach(_ -> reachable.addAll(reachable.stream().flatMap(operand -> this.operators().stream().map(operator -> operator.applyAsLong(operand))).collect(Collectors.toSet())));
+    public Set<Integer> reachableIn(final int presses) {
+        final Set<Integer> reachable = new HashSet<>();
+        reachable.add(0);
+        IntStream.range(0, presses).forEach(_ -> reachable.addAll(reachable.stream().flatMap(operand -> this.operators().stream().map(operator -> operator.applyAsInt(operand))).collect(Collectors.toSet())));
         return reachable;
     }
 
-    public Set<Long> reachable() {
-        final Set<Long> reachable = new HashSet<>();
-        reachable.add(0L);
+    public Set<Integer> reachable() {
+        final Set<Integer> reachable = new HashSet<>();
+        reachable.add(0);
         int previous;
         do {
             previous = reachable.size();
-            reachable.addAll(reachable.stream().flatMap(operand -> this.operators().stream().map(operator -> operator.applyAsLong(operand))).map(Calculator::restrictDigits).collect(Collectors.toSet()));
+            reachable.addAll(reachable.stream().flatMap(operand -> this.operators().stream().map(operator -> operator.applyAsInt(operand))).map(Calculator::restrictDigits).collect(Collectors.toSet()));
         } while (reachable.size() > previous);
         return reachable;
     }
