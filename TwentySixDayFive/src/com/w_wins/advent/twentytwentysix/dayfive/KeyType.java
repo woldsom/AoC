@@ -28,7 +28,11 @@ public enum KeyType {
         return Arrays.stream(KeyType.values()).filter(candidate -> spec.contains(candidate.indicator)).findFirst().orElseThrow();
     }
 
-    public LongUnaryOperator parseSpec(final String line) {
-        return operate.apply(line);
+    public static LongUnaryOperator operatorFromSpec(final String spec) {
+        return parse(spec).operate.apply(spec);
+    }
+
+    public LongUnaryOperator parseSpec(final String spec) {
+        return operate.apply(spec);
     }
 }

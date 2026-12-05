@@ -11,11 +11,7 @@ import java.util.stream.Stream;
 
 public record Calculator(Set<LongUnaryOperator> operators) {
     public static Calculator fromLines(final Stream<String> lines) {
-        return new Calculator(lines.flatMap(line -> Strings.split(line, " ")).map(spec -> spec.substring(1, spec.length() - 1)).map(line -> {
-            final KeyType operator = KeyType.parse(line);
-            IO.println(line + "->" + operator);
-            return operator.parseSpec(line);
-        }).collect(Collectors.toSet()));
+        return new Calculator(lines.flatMap(line -> Strings.split(line, " ")).map(spec -> spec.substring(1, spec.length() - 1)).map(KeyType::operatorFromSpec).collect(Collectors.toSet()));
     }
 
     private static long restrictDigits(long number) {
