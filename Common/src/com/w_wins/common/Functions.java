@@ -11,7 +11,13 @@ import java.util.function.BiPredicate;
 import java.util.function.BinaryOperator;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.IntBinaryOperator;
 import java.util.function.IntFunction;
+import java.util.function.IntSupplier;
+import java.util.function.IntUnaryOperator;
+import java.util.function.LongBinaryOperator;
+import java.util.function.LongSupplier;
+import java.util.function.LongUnaryOperator;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Gatherer;
@@ -95,8 +101,24 @@ public final class Functions {
         return t -> function.apply(t, value);
     }
 
+    public static IntUnaryOperator bindRight(final IntBinaryOperator function, final int value) {
+        return t -> function.applyAsInt(t, value);
+    }
+
+    public static LongUnaryOperator bindRight(final LongBinaryOperator function, final long value) {
+        return t -> function.applyAsLong(t, value);
+    }
+
     public static <T, R> Supplier<R> bind(final Function<T, R> function, final T value) {
         return () -> function.apply(value);
+    }
+
+    public static IntSupplier bind(final IntUnaryOperator function, final int value) {
+        return () -> function.applyAsInt(value);
+    }
+
+    public static LongSupplier bind(final LongUnaryOperator function, final long value) {
+        return () -> function.applyAsLong(value);
     }
 
     public static <T, R> Function<Function<T, R>, R> binder(T value) {
@@ -119,6 +141,14 @@ public final class Functions {
         return u -> function.apply(value, u);
     }
 
+    public static IntUnaryOperator bindLeft(final IntBinaryOperator function, final int value) {
+        return u -> function.applyAsInt(value, u);
+    }
+
+    public static LongUnaryOperator bindLeft(final LongBinaryOperator function, final long value) {
+        return u -> function.applyAsLong(value, u);
+    }
+
     public static <T, U, R> BiFunction<T, U, R> ignoreLeft(final Function<U, R> function) {
         return (_, u) -> function.apply(u);
     }
@@ -128,7 +158,7 @@ public final class Functions {
     }
 
     public static <T, R> Function<T, R> ignoreArgument(final Supplier<R> supplier) {
-        return t -> supplier.get();
+        return _ -> supplier.get();
     }
 
     public static <K, V, U> BiFunction<K, V, V> createIfMissingAndModify(final Supplier<V> creator, final BiConsumer<V, U> modification, final U value) {
